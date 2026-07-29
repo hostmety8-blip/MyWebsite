@@ -1,0 +1,57 @@
+function startSite() {
+    alert("🚀 به سایت من خوش آمدید!");
+}
+
+// ظاهر شدن کارت‌ها هنگام اسکرول
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+});
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(60px)";
+    card.style.transition = "0.8s";
+    observer.observe(card);
+});
+
+// تغییر رنگ لوگو
+const logo = document.querySelector(".logo");
+
+let colors = [
+    "#00bfff",
+    "#00ff99",
+    "#ff00ff",
+    "#ffee00",
+    "#ff4444",
+    "#ffffff"
+];
+
+let index = 0;
+
+setInterval(() => {
+    logo.style.color = colors[index];
+    index++;
+
+    if (index >= colors.length) {
+        index = 0;
+    }
+}, 1000);
+
+// اسکرول نرم
+document.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function(e) {
+        e.preventDefault();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+});
